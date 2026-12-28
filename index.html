@@ -1,0 +1,196 @@
+<!DOCTYPE HTML>
+
+<head>
+    <meta charset="utf-8">
+    <title>test</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    
+    <!-- items and container -->
+    <div class="container" id="container">
+        <div class="item" id="item1">1</div>
+        <div class="item" id="item2">2</div>
+         <div class="item" id="item3">3</div>
+        <div class="item" id="item4">4</div>
+        <div class="item" id="item5">5</div>
+        <div class="item" id="item6">6</div>  
+        <div class="item" id="item7">7</div>  
+        <div class="item" id="item8">8</div>
+    </div>
+    
+     <div style="
+        width: clamp(250px,90% ,500px);
+        display:flex;
+        justify-content:space-around;
+        gap: 5px">
+        
+        <!-- flex styles table-->
+        <table id="flexStyleTable"> </table>
+        <br>
+        
+        <!-- Display sizes table-->
+        <table>
+            <tr>
+                <th>item</th>
+                <th>width</th>
+                <th>height</th>
+            </tr> 
+            <tr>
+                <td style="background-color:cadetblue;">container</td>
+                <td id="wc" style="border: 2px solid cadetblue;"></td>
+                <td id="hc" style="border: 2px solid cadetblue;"></td>
+            </tr>
+            <tr>
+                <td style="background-color:var(--c1);">item 1</td>
+                <td id="w1" style="border: 2px solid var(--c1);"></td>
+                <td id="h1" style="border: 2px solid var(--c1);"></td>
+            </tr>
+            <tr>
+                <td style="background-color:var(--c2);">item 2</td>
+                <td id="w2" style="border: 2px solid var(--c2);"></td>
+                <td id="h2" style="border: 2px solid var(--c2);"></td>
+            </tr>
+            <tr>
+                <td style="background-color:var(--c3);">item 3</td>
+                <td id="w3" style="border: 2px solid var(--c3);"></td>
+                <td id="h3" style="border: 2px solid var(--c3);"></td>
+            </tr>
+            <tr>
+                <td style="background-color:var(--c4);">item 4</td>
+                <td id="w4" style="border: 2px solid var(--c4);"></td>
+                <td id="h4" style="border: 2px solid var(--c4);"></td>
+            </tr>
+            <tr>
+                <td style="background-color:var(--c5);">item 5</td>
+                <td id="w5" style="border: 2px solid var(--c5);"></td>
+                <td id="h5" style="border: 2px solid var(--c5);"></td>
+            </tr>
+            <tr>
+                <td style="background-color:var(--c6);">item 6</td>
+                <td id="w6" style="border: 2px solid var(--c6);"></td>
+                <td id="h6" style="border: 2px solid var(--c6);"></td>
+            </tr>
+            <tr>
+                <td style="background-color:var(--c7); color: aliceblue;">item 7</td>
+                <td id="w7" style="border: 2px solid var(--c7);"></td>
+                <td id="h7" style="border: 2px solid var(--c7);"></td>
+            </tr>
+            <tr>
+                <td style="background-color:var(--c8);">item 8</td>
+                <td id="w8" style="border: 2px solid var(--c8);"></td>
+                <td id="h8" style="border: 2px solid var(--c8);"></td>
+            </tr> 
+            
+        </table>
+    </div>
+    <script>
+    
+            
+        // get flex properties and put into table
+        function getFlexStyle() {
+
+            const properties = [
+                'flex-flow',
+                'flex-direction',
+                'flex-wrap',
+                'align-items',
+                'align-content',
+                'justify-content'
+            ];
+
+            // Get container CSS styles
+            const element = document.getElementById('container');
+            const style = window.getComputedStyle(element);
+
+            const table = document.getElementById("flexStyleTable");
+
+            // Apply each property string in the array
+            properties.forEach(addTableRow);
+
+            function addTableRow(property, i) {
+
+                let row = table.insertRow(i);
+
+                let cell1 = row.insertCell(0);
+                let cell2 = row.insertCell(1);
+
+                cell1.innerHTML = property;
+                cell2.innerHTML = style.getPropertyValue(property);
+            }
+        }
+
+        /** update container size to table */
+        function getContainerSize() {
+            const element = document.getElementById('container'),
+                style = window.getComputedStyle(element),
+                width0 = style.getPropertyValue('width'),
+                height0 = style.getPropertyValue('height');
+                
+            let width = Math.round(Number(width0.replace(/[^\d\.]+/, ""))),
+                unitW = width0.replace(/[\d\.]+/, "");
+            let height = Math.round(Number(height0.replace(/[^\d\.]+/, ""))),
+                unitH = height0.replace(/[\d\.]+/, "");
+            
+            // log round and not rounded size
+            console.log("CONTAINER:");
+            console.log(`w = ${width}${unitW}\t\t${width0}`);
+            console.log(`h = ${height}${unitH}\t\t${height0}`);
+                
+            // replace table cell contents
+            document.getElementById("wc").innerHTML = `${width}${unitW}`; 
+            document.getElementById("hc").innerHTML = `${height}${unitH}`;
+        }
+        
+        /** update items sizes to table */ 
+        function getItemSizes() {
+            const items = Array.from(document.querySelectorAll('.item'));
+            
+            // loop through each item on page
+            for (i=1; i<=items.length; i++) {
+                
+                // get item based on id ( item\d )
+                let item = document.getElementById(`item${i}`),
+                    style = window.getComputedStyle(item),
+                    width0 = style.getPropertyValue('width');
+                    height0 = style.getPropertyValue('height');
+                
+                // turn width + unit sting into a number, round it, save the unit
+                let width = Math.round(Number(width0.replace(/[^\d\.]+/, ""))),
+                    unitW = width0.replace(/[\d\.]+/, "");
+                let height = Math.round(Number(height0.replace(/[^\d\.]+/, ""))),
+                    unitH = height0.replace(/[\d\.]+/, "");
+                
+                // replace table cell contents
+                document.getElementById(`w${i}`).innerHTML = `${width}${unitW}`;
+                document.getElementById(`h${i}`).innerHTML =`${height}${unitH}`;
+            }
+            
+        }
+
+        // run on load
+        window.addEventListener("load", function () {
+                getContainerSize(); 
+                getFlexStyle();
+                getItemSizes();
+        });
+
+        var resizeTimeout;
+        
+        // run on window resize
+        window.addEventListener("resize", function () {
+            clearTimeout(resizeTimeout);
+
+            resizeTimeout = setTimeout(function () {
+                getItemSizes();
+                getContainerSize();
+            }, 600);
+        });
+
+    
+    </script>
+
+</body>
+
+</html>
