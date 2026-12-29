@@ -1,5 +1,7 @@
 / all elements: Include padding and border in the element's total width and height /
  {
+/ all elements: Include padding and border in the element's total width and height /
+ {
     box-sizing: border-box;
 }
 
@@ -10,8 +12,12 @@
     --c4: rgb(0, 212, 74);
     --c5: rgb(9, 211, 247);
     --c6: rgb(94, 79, 232);
+    --c6: rgb(94, 79, 232);
     --c7: rgb(157, 0, 160);
     --c8: rgb(255, 35, 127);
+}
+body {
+    font-family: Arial, Helvetica, sans-serif;
 }
 body {
     font-family: Arial, Helvetica, sans-serif;
@@ -32,11 +38,18 @@ body {
     align-items: center;
     /* align-content: end; */
     justify-content: space-between;
+    flex-direction: row-reverse;
+    flex-wrap: wrap-reverse;
+    align-items: center;
+    /* align-content: end; */
+    justify-content: space-between;
 
     background-color: cadetblue;
 }
 
 .item {
+    width: clamp(50px, 10%, 100px);
+    height: clamp(50px, 10%, 100px);
     width: clamp(50px, 10%, 100px);
     height: clamp(50px, 10%, 100px);
 
@@ -46,6 +59,10 @@ body {
 
     background-color: rgb(113, 113, 113);
     font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+#displaySizesTable td> :last-child {
+    width: 1em;
 }
 
 #displaySizesTable td> :last-child {
@@ -83,6 +100,80 @@ body {
 
 #item8 {
     background-color: var(--c8);
+}
+
+
+#row0 td:first-child {
+    background-color: cadetblue;
+}
+
+#row0 td:not(td:first-child) {
+    border: 2px solid cadetblue;
+}
+
+#row1 td:first-child {
+    background-color: var(--c1);
+}
+
+#row1 td:not(td:first-child) {
+    border: 2px solid var(--c1);
+}
+
+#row2 td:first-child {
+    background-color: var(--c2);
+}
+
+#row2 td:not(td:first-child) {
+    border: 2px solid var(--c2);
+}
+
+#row3 td:first-child {
+    background-color: var(--c3);
+}
+
+#row3 td:not(td:first-child) {
+    border: 2px solid var(--c3);
+}
+
+#row4 td:first-child {
+    background-color: var(--c4);
+}
+
+#row4 td:not(td:first-child) {
+    border: 2px solid var(--c4);
+}
+
+#row5 td:first-child {
+    background-color: var(--c5);
+}
+
+#row5 td:not(td:first-child) {
+    border: 2px solid var(--c5);
+}
+
+#row6 td:first-child {
+    background-color: var(--c6);
+}
+
+#row6 td:not(td:first-child) {
+    border: 2px solid var(--c6);
+}
+
+#row7 td:first-child {
+    background-color: var(--c7);
+    color: aliceblue;
+}
+
+#row7 td:not(td:first-child) {
+    border: 2px solid var(--c7);
+}
+
+#row8 td:first-child {
+    background-color: var(--c8);
+}
+
+#row8 td:not(td:first-child) {
+    border: 2px solid var(--c8);
 }
 
 
